@@ -58,16 +58,21 @@ const mockOrdersMultiYear = [
 ];
 
 const mockPurchaseInvoices = [
-    { id: 1, productName: 'Darkwing Blast', amount: 1, price: 7.50, invoiceDate: '2024-01-10' },
+    {
+        id: 1,
+        productName: 'Darkwing Blast',
+        totalPrice: 7.50,
+        items: [{ id: 1, purchaseType: 'BOOSTER', amount: 1, price: 7.50, invoiceDate: '2024-01-10' }],
+    },
 ];
 
 const mockRefunds = [
-    { id: 1, description: 'Rückerstattung Porto', amount: 5.00, date: '2024' },
-    { id: 2, description: 'Rückerstattung Material', amount: 3.00, date: '2025' },
+    { id: 1, value: 5.00, year: 2024 },
+    { id: 2, value: 3.00, year: 2025 },
 ];
 
 const mockSupplies = [
-    { id: 1, description: 'Schutzhüllen', amount: 10.00, date: '2024-05-01' },
+    { id: 1, product: 'Schutzhüllen', value: 10.00, supplyDate: '2024-05-01' },
 ];
 
 const renderWithStore = (
@@ -144,7 +149,12 @@ describe('Statistik', () => {
 
     it('Profit Übersicht shows Schlechteste Konami Sets chart with data for loss-making sets', () => {
         const invoicesWithHighPrice = [
-            { id: 1, productName: 'Darkwing Blast', amount: 1, price: 15.00, invoiceDate: '2024-01-10' },
+            {
+                id: 1,
+                productName: 'Darkwing Blast',
+                totalPrice: 15.00,
+                items: [{ id: 1, purchaseType: 'BOOSTER', amount: 1, price: 15.00, invoiceDate: '2024-01-10' }],
+            },
         ];
         renderWithStore(mockOrders, invoicesWithHighPrice);
         // Darkwing Blast: profit = 10 - 15 = -5 (loss)
@@ -230,7 +240,8 @@ describe('Statistik', () => {
     });
 
     it('Jahresübersicht shows no data message when no orders, refunds, or supplies', () => {
-        renderWithStore([]);
+        // Purchase invoice items count as yearly data too, so none are passed here.
+        renderWithStore([], []);
         fireEvent.click(screen.getByRole('tab', { name: 'Jahresübersicht' }));
         expect(screen.getByText('Keine Daten vorhanden.')).toBeInTheDocument();
     });
@@ -392,7 +403,14 @@ describe('Statistik', () => {
     });
 
     it('Set-Statistik tab shows negative profit when einkaufspreis exceeds Warenwert', () => {
-        const invoicesWithHighPrice = [{ id: 2, productName: 'Darkwing Blast', amount: 1, price: 15.00, invoiceDate: '2024-01-10' }];
+        const invoicesWithHighPrice = [
+            {
+                id: 2,
+                productName: 'Darkwing Blast',
+                totalPrice: 15.00,
+                items: [{ id: 2, purchaseType: 'BOOSTER', amount: 1, price: 15.00, invoiceDate: '2024-01-10' }],
+            },
+        ];
         renderWithStore(mockOrders, invoicesWithHighPrice);
         fireEvent.click(screen.getByRole('tab', { name: 'Set-Statistik' }));
         // Darkwing Blast: Warenwert 10 - Einkaufspreis 15 = -5

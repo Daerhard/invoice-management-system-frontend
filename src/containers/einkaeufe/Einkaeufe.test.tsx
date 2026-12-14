@@ -1,12 +1,15 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { Provider, createStore } from 'jotai';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import Einkaeufe from './Einkaeufe';
 
 jest.mock('../../api/hooks/useCardmarketOrders', () => () => {});
 jest.mock('../../api/hooks/usePurchaseInvoices', () => () => {});
 jest.mock('../../api/hooks/useRefunds', () => () => {});
 jest.mock('../../api/hooks/useSupplies', () => () => {});
+// Einkaeufe reads isLoading from this hook since e727bc8, so the mock returns that shape.
+jest.mock('../../api/hooks/useCardmarketPurchases', () => () => ({ isLoading: false, isError: false }));
 jest.mock('../../components/einkaeufe/AddPurchaseInvoiceDrawer', () => () => null);
 jest.mock('../../components/einkaeufe/AddRefundDrawer', () => () => null);
 jest.mock('../../components/einkaeufe/AddSupplyDrawer', () => () => null);
@@ -22,10 +25,14 @@ jest.mock('../../components/einkaeufe/SupplyItem', () => ({ supply }: { supply: 
 
 const renderWithProvider = () => {
     const store = createStore();
+    // ImportPurchasesDrawer (since e727bc8) uses a mutation, which needs a QueryClient.
+    const queryClient = new QueryClient();
     return render(
-        <Provider store={store}>
-            <Einkaeufe />
-        </Provider>
+        <QueryClientProvider client={queryClient}>
+            <Provider store={store}>
+                <Einkaeufe />
+            </Provider>
+        </QueryClientProvider>
     );
 };
 
