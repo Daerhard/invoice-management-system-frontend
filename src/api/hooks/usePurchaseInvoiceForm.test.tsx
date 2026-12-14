@@ -116,8 +116,8 @@ describe('usePurchaseInvoiceForm', () => {
                 currency: 'EUR',
                 customer: { user_name: 'buyer1', is_professional: false },
                 orderItems: [
-                    { id: 1, price: 5, count: 1, condition: 'NM', orderId: 1, card: { product_name: 'Yu-Gi-Oh!', name: 'Card A', language: 'EN', rarity: 'R', product_id: 1, id: { konamiSet: 'Phantom Rage', number: 'PHRA-EN001' } } },
-                    { id: 2, price: 3.5, count: 1, condition: 'NM', orderId: 1, card: { product_name: 'Yu-Gi-Oh!', name: 'Card B', language: 'EN', rarity: 'C', product_id: 2, id: { konamiSet: 'Darkwing Blast', number: 'DABL-EN001' } } },
+                    { id: 1, price: 5, count: 1, condition: 'NM', orderId: 1, language: 'EN', card: { id: 1, konamiSet: 'Phantom Rage', konamiNumber: 'PHRA-EN001', product_name: 'Yu-Gi-Oh!', name: 'Card A', rarity: 'R', product_id: 1 } },
+                    { id: 2, price: 3.5, count: 1, condition: 'NM', orderId: 1, language: 'EN', card: { id: 2, konamiSet: 'Darkwing Blast', konamiNumber: 'DABL-EN001', product_name: 'Yu-Gi-Oh!', name: 'Card B', rarity: 'C', product_id: 2 } },
                 ],
             },
         ];

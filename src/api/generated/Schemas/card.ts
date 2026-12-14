@@ -6,23 +6,30 @@
 
  * OpenAPI spec version: 2.0.0
  */
-import type { CardId } from './cardId';
 
 /**
- * Card object
+ * One Cardmarket product. The versions (V.1, V.2, ...) of one set number are separate cards.
  */
 export interface Card {
-  id: CardId;
+  /** Unique identifier of the card. */
+  id: number;
+  /** Konami set identifier of the card. */
+  konamiSet: string;
+  /** Card number within the Konami set. */
+  konamiNumber: string;
+  /**
+   * Version of the set number (e.g., V.2). Empty when the set number has one version only.
+   * @nullable
+   */
+  version?: string | null;
   /** Detailed description of the card. */
   complete_description?: string;
   /** Name of the product associated with the card. */
   product_name: string;
   /** Name of the card. */
   name: string;
-  /** Language of the card. */
-  language: string;
-  /** Rarity level of the card. */
+  /** Rarity of this version of the card. */
   rarity: string;
-  /** Identifier of the associated product. */
+  /** Cardmarket product ID. Unique per card. */
   product_id: number;
 }

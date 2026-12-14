@@ -16,14 +16,15 @@ export default function OrderItemContent({ cardmarketOrder }: Readonly<OrderItem
                     orderItems.map((item, index) => (
                         <ListItem key={index} disableGutters sx={{ py: 0.25 }}>
                             <ListItemText
-                                primary={
-                                    `${item.count}x 
-                                ${item.card.name} - 
-                                (${item.card.id.konamiSet}) - 
-                                ${item.card.id.number} -
-                                ${item.card.rarity} -
-                                ${item.price} ${cardmarketOrder.currency}`
-                                }
+                                primary={[
+                                    `${item.count}x ${item.card.name}`,
+                                    `(${item.card.konamiSet})`,
+                                    item.card.konamiNumber,
+                                    item.card.version,
+                                    item.card.rarity,
+                                    item.language,
+                                    `${item.price} ${cardmarketOrder.currency}`,
+                                ].filter(Boolean).join(' - ')}
                                 primaryTypographyProps={{ variant: 'body2' }}
                             />
                         </ListItem>

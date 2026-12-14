@@ -13,7 +13,8 @@ import type {
 } from 'axios'
 import type {
   ImportCSVDataBody,
-  ResponseMessage
+  ImportCSVDataParams,
+  ImportResult
 } from './Schemas'
 
 
@@ -23,8 +24,9 @@ import type {
  * Accepts a CSV file and imports its data into the database.
  * @summary Upload a CSV file for database import
  */
-export const importCSVData = <TData = AxiosResponse<ResponseMessage>>(
-    importCSVDataBody: ImportCSVDataBody, options?: AxiosRequestConfig
+export const importCSVData = <TData = AxiosResponse<ImportResult>>(
+    importCSVDataBody: ImportCSVDataBody,
+    params?: ImportCSVDataParams, options?: AxiosRequestConfig
  ): Promise<TData> => {const formData = new FormData();
 if(importCSVDataBody.file !== undefined) {
  formData.append('file', importCSVDataBody.file)
@@ -32,7 +34,9 @@ if(importCSVDataBody.file !== undefined) {
 
     return axios.post(
       `/v1/import`,
-      formData,options
+      formData,{
+    ...options,
+        params: {...params, ...options?.params},}
     );
   }
-export type ImportCSVDataResult = AxiosResponse<ResponseMessage>
+export type ImportCSVDataResult = AxiosResponse<ImportResult>

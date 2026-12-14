@@ -21,8 +21,8 @@ const mockOrders = [
         currency: 'EUR',
         customer: { user_name: 'buyer1', is_professional: false },
         orderItems: [
-            { id: 1, price: 10.00, count: 1, condition: 'NM', orderId: 1001, card: { product_name: 'Yu-Gi-Oh!', name: 'Black Luster Soldier', language: 'EN', rarity: 'R', product_id: 1, id: { konamiSet: 'Darkwing Blast', number: 'DABL-EN001' } } },
-            { id: 2, price: 8.50, count: 1, condition: 'NM', orderId: 1001, card: { product_name: 'Yu-Gi-Oh!', name: 'Ash Blossom', language: 'EN', rarity: 'R', product_id: 2, id: { konamiSet: 'Phantom Rage', number: 'PHRA-EN020' } } },
+            { id: 1, price: 10.00, count: 1, condition: 'NM', orderId: 1001, language: 'EN', card: { id: 1, konamiSet: 'Darkwing Blast', konamiNumber: 'DABL-EN001', product_name: 'Yu-Gi-Oh!', name: 'Black Luster Soldier', rarity: 'R', product_id: 1 } },
+            { id: 2, price: 8.50, count: 1, condition: 'NM', orderId: 1001, language: 'EN', card: { id: 2, konamiSet: 'Phantom Rage', konamiNumber: 'PHRA-EN020', product_name: 'Yu-Gi-Oh!', name: 'Ash Blossom', rarity: 'R', product_id: 2 } },
         ],
     },
     {
@@ -36,7 +36,7 @@ const mockOrders = [
         currency: 'EUR',
         customer: { user_name: 'buyer2', is_professional: false },
         orderItems: [
-            { id: 3, price: 12.70, count: 1, condition: 'NM', orderId: 1002, card: { product_name: 'Yu-Gi-Oh!', name: 'Blue-Eyes White Dragon', language: 'EN', rarity: 'UR', product_id: 3, id: { konamiSet: 'Legend of Blue Eyes', number: 'LOB-EN001' } } },
+            { id: 3, price: 12.70, count: 1, condition: 'NM', orderId: 1002, language: 'EN', card: { id: 3, konamiSet: 'Legend of Blue Eyes', konamiNumber: 'LOB-EN001', product_name: 'Yu-Gi-Oh!', name: 'Blue-Eyes White Dragon', rarity: 'UR', product_id: 3 } },
         ],
     },
 ];

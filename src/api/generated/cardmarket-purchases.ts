@@ -14,7 +14,8 @@ import type {
 import type {
   CardmarketPurchase,
   ImportCSVPurchaseDataBody,
-  ResponseMessage
+  ImportCSVPurchaseDataParams,
+  ImportResult
 } from './Schemas'
 
 
@@ -24,8 +25,9 @@ import type {
  * Accepts a CSV file and imports cardmarket purchase data into the database.
  * @summary Upload a CSV file for cardmarket purchases import
  */
-export const importCSVPurchaseData = <TData = AxiosResponse<ResponseMessage>>(
-    importCSVPurchaseDataBody: ImportCSVPurchaseDataBody, options?: AxiosRequestConfig
+export const importCSVPurchaseData = <TData = AxiosResponse<ImportResult>>(
+    importCSVPurchaseDataBody: ImportCSVPurchaseDataBody,
+    params?: ImportCSVPurchaseDataParams, options?: AxiosRequestConfig
  ): Promise<TData> => {const formData = new FormData();
 if(importCSVPurchaseDataBody.file !== undefined) {
  formData.append('file', importCSVPurchaseDataBody.file)
@@ -33,7 +35,9 @@ if(importCSVPurchaseDataBody.file !== undefined) {
 
     return axios.post(
       `/v1/purchases/import`,
-      formData,options
+      formData,{
+    ...options,
+        params: {...params, ...options?.params},}
     );
   }
 /**
@@ -58,6 +62,6 @@ export const getPurchasesByUserName = <TData = AxiosResponse<CardmarketPurchase[
       `/v1/purchases/${userName}`,options
     );
   }
-export type ImportCSVPurchaseDataResult = AxiosResponse<ResponseMessage>
+export type ImportCSVPurchaseDataResult = AxiosResponse<ImportResult>
 export type GetPurchasesResult = AxiosResponse<CardmarketPurchase[]>
 export type GetPurchasesByUserNameResult = AxiosResponse<CardmarketPurchase[]>

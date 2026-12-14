@@ -24,5 +24,7 @@ export interface PurchaseItem {
   price: number;
   /** Whether the card is a first edition. */
   isFirstEdition: boolean;
+  /** Language of the card in this item (e.g., German, English). */
+  language: string;
   card: Card;
 }
