@@ -24,7 +24,7 @@ export default function usePurchaseInvoiceForm(): PurchaseInvoiceFormState {
         const setNames = new Set<string>();
         cardmarketOrders.forEach((order) => {
             (order.orderItems ?? []).forEach((item) => {
-                setNames.add(item.card.id.konamiSet);
+                setNames.add(item.card.konamiSet);
             });
         });
         return Array.from(setNames).sort();

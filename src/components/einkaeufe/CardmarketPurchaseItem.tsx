@@ -80,7 +80,7 @@ function CardmarketPurchaseItem({ purchase }: Readonly<CardmarketPurchaseItemPro
                         {items.map((item, index) => (
                             <ListItem key={index} disableGutters sx={{ py: 0.25 }}>
                                 <ListItemText
-                                    primary={`${item.count}x ${item.card.name} (${item.card.id.konamiSet}) – ${item.card.id.number} – ${item.card.rarity} – ${item.condition}${item.isFirstEdition ? ' – 1st Ed.' : ''} – ${item.price.toFixed(2)} ${purchase.currency}`}
+                                    primary={`${item.count}x ${item.card.name} (${item.card.konamiSet}) – ${item.card.konamiNumber}${item.card.version ? ` – ${item.card.version}` : ''} – ${item.card.rarity} – ${item.language} – ${item.condition}${item.isFirstEdition ? ' – 1st Ed.' : ''} – ${item.price.toFixed(2)} ${purchase.currency}`}
                                     primaryTypographyProps={{ variant: 'body2' }}
                                 />
                             </ListItem>

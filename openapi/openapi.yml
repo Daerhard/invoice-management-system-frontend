@@ -86,6 +86,14 @@ paths:
       summary: Upload a CSV file for database import
       description: Accepts a CSV file and imports its data into the database.
       operationId: importCSVData
+      parameters:
+        - name: replaceItems
+          in: query
+          required: false
+          description: When true, orders that already exist (matched by externalOrderId) get their items deleted and re-created from the file. Header fields, the invoice (number, PDF, sent date) and the customer e-mail stay unchanged. Running it twice gives the same result.
+          schema:
+            type: boolean
+            default: false
       requestBody:
         required: true
         content:
@@ -103,19 +111,19 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/importResult'
         '400':
           description: Invalid input.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/importResult'
         '500':
           description: Server error.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/importResult'
   /v1/orders:
     get:
       tags:
@@ -370,7 +378,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/responseMessage-2'
     get:
       tags:
         - PurchaseInvoices
@@ -425,19 +433,19 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/responseMessage-2'
         '404':
           description: Purchase invoice not found.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/responseMessage-2'
         '500':
           description: Server error.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/responseMessage-2'
   /v1/purchase-invoices/{id}/items/{itemId}:
     delete:
       tags:
@@ -468,13 +476,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/responseMessage-2'
         '409':
           description: Item does not belong to the given purchase invoice.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/responseMessage-2'
   /v1/purchase-invoices/{id}/items/{itemId}/pdf:
     get:
       tags:
@@ -529,7 +537,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/responseMessage-2'
     get:
       tags:
         - Refunds
@@ -567,7 +575,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/responseMessage-2'
   /v1/supplies:
     post:
       tags:
@@ -601,13 +609,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/responseMessage-2'
         '500':
           description: Server error.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/responseMessage-2'
     get:
       tags:
         - Supplies
@@ -645,7 +653,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/responseMessage-2'
   /v1/supplies/{id}/pdf:
     get:
       tags:
@@ -672,7 +680,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/responseMessage-2'
   /v1/purchases/import:
     post:
       tags:
@@ -680,6 +688,14 @@ paths:
       summary: Upload a CSV file for cardmarket purchases import
       description: Accepts a CSV file and imports cardmarket purchase data into the database.
       operationId: importCSVPurchaseData
+      parameters:
+        - name: replaceItems
+          in: query
+          required: false
+          description: When true, purchases that already exist (matched by externalOrderId) get their items deleted and re-created from the file. Header fields stay unchanged. Running it twice gives the same result.
+          schema:
+            type: boolean
+            default: false
       requestBody:
         required: true
         content:
@@ -697,19 +713,19 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/importResult'
         '400':
           description: Invalid input.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/importResult'
         '500':
           description: Server error.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage'
+                $ref: '#/components/schemas/importResult'
   /v1/purchases:
     get:
       tags:
@@ -847,13 +863,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage-2'
+                $ref: '#/components/schemas/responseMessage-3'
         '409':
           description: An EÜR for this year already exists.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage-2'
+                $ref: '#/components/schemas/responseMessage-3'
     get:
       tags:
         - Euer
@@ -893,7 +909,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage-2'
+                $ref: '#/components/schemas/responseMessage-3'
     delete:
       tags:
         - Euer
@@ -914,7 +930,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage-2'
+                $ref: '#/components/schemas/responseMessage-3'
   /v1/euer/{id}/publish:
     patch:
       tags:
@@ -940,7 +956,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage-2'
+                $ref: '#/components/schemas/responseMessage-3'
   /v1/euer/{id}/positions:
     post:
       tags:
@@ -973,7 +989,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage-2'
+                $ref: '#/components/schemas/responseMessage-3'
   /v1/euer/{id}/positions/{positionId}:
     delete:
       tags:
@@ -1001,7 +1017,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/responseMessage-2'
+                $ref: '#/components/schemas/responseMessage-3'
 components:
   schemas:
     user:
@@ -1156,6 +1172,9 @@ components:
           type: number
           format: double
           description: Price of the individual item.
+        language:
+          type: string
+          description: Language of the card in this item (e.g., German, English).
         card:
           $ref: '#/components/schemas/card'
       required:
@@ -1164,12 +1183,25 @@ components:
         - condition
         - price
         - card
+        - language
     card:
       type: object
-      description: Card object
+      description: One Cardmarket product. The versions (V.1, V.2, ...) of one set number are separate cards.
       properties:
         id:
-          $ref: '#/components/schemas/cardId'
+          type: integer
+          format: int64
+          description: Unique identifier of the card.
+        konamiSet:
+          type: string
+          description: Konami set identifier of the card.
+        konamiNumber:
+          type: string
+          description: Card number within the Konami set.
+        version:
+          type: string
+          nullable: true
+          description: Version of the set number (e.g., V.2). Empty when the set number has one version only.
         complete_description:
           type: string
           description: Detailed description of the card.
@@ -1179,36 +1211,21 @@ components:
         name:
           type: string
           description: Name of the card.
-        language:
-          type: string
-          description: Language of the card.
         rarity:
           type: string
-          description: Rarity level of the card.
+          description: Rarity of this version of the card.
         product_id:
           type: integer
           format: int64
-          description: Identifier of the associated product.
+          description: Cardmarket product ID. Unique per card.
       required:
         - id
+        - konamiSet
+        - konamiNumber
         - product_name
         - name
-        - language
         - rarity
         - product_id
-    cardId:
-      type: object
-      description: Composite key for the Card entity.
-      properties:
-        konamiSet:
-          type: string
-          description: Konami set identifier of the card.
-        number:
-          type: string
-          description: Unique card number within the Konami set.
-      required:
-        - konamiSet
-        - number
     invoice:
       type: object
       description: Invoice associated with an order.
@@ -1244,6 +1261,21 @@ components:
         message:
           type: string
           example: CSV schema validation failed. / CSV file import was successful. / Internal Server Error.
+    importResult:
+      type: object
+      description: Result of a CSV import.
+      properties:
+        message:
+          type: string
+          example: CSV file import was successful.
+        notInFile:
+          type: array
+          description: External order IDs that are in the database with a payment date inside the date range of the file but not in the file. The range comes from the file name (..._YYYY-MM-DD_YYYY-MM-DD.csv), otherwise from the first and last payment date in the file.
+          items:
+            type: integer
+            format: int64
+      required:
+        - message
     purchaseInvoice:
       type: object
       description: A purchase invoice containing a product name, a computed total price, and a list of items.
@@ -1426,6 +1458,9 @@ components:
         isFirstEdition:
           type: boolean
           description: Whether the card is a first edition.
+        language:
+          type: string
+          description: Language of the card in this item (e.g., German, English).
         card:
           $ref: '#/components/schemas/card'
       required:
@@ -1434,6 +1469,7 @@ components:
         - price
         - isFirstEdition
         - card
+        - language
     emailSendRequest:
       type: object
       description: Request body for sending a generic email.
@@ -1578,6 +1614,12 @@ components:
         - UEBRIGE_BETRIEBSAUSGABEN
         - SONSTIGE_GRUNDSTUECKSAUFWENDUNGEN
     responseMessage-2:
+      type: object
+      properties:
+        message:
+          type: string
+          example: CSV schema validation failed. / CSV file import was successful. / Internal Server Error.
+    responseMessage-3:
       type: object
       properties:
         message:

@@ -110,7 +110,7 @@ export default function Statistik() {
         cardmarketOrders.forEach((order) => {
             const items = order.orderItems ?? [];
             items.forEach((item) => {
-                const konamiSet = item.card.id.konamiSet;
+                const konamiSet = item.card.konamiSet;
                 const itemMerch = item.price * item.count;
                 setMap.set(konamiSet, (setMap.get(konamiSet) ?? 0) + itemMerch);
             });

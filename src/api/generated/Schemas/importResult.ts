@@ -8,11 +8,10 @@
  */
 
 /**
- * Composite key for the Card entity.
+ * Result of a CSV import.
  */
-export interface CardId {
-  /** Konami set identifier of the card. */
-  konamiSet: string;
-  /** Unique card number within the Konami set. */
-  number: string;
+export interface ImportResult {
+  message: string;
+  /** External order IDs that are in the database with a payment date inside the date range of the file but not in the file. The range comes from the file name (..._YYYY-MM-DD_YYYY-MM-DD.csv), otherwise from the first and last payment date in the file. */
+  notInFile?: number[];
 }

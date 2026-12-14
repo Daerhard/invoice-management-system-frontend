@@ -22,5 +22,7 @@ export interface OrderItem {
   condition: string;
   /** Price of the individual item. */
   price: number;
+  /** Language of the card in this item (e.g., German, English). */
+  language: string;
   card: Card;
 }
