@@ -220,7 +220,6 @@ function SectionCard({
                     ) : (
                         <Stack divider={<Divider flexItem />}>
                             {positions.map((pos) => {
-                                const canDelete = !pos.automaticallyCalculated && !published;
                                 return (
                                     <Stack
                                         key={pos.id}
