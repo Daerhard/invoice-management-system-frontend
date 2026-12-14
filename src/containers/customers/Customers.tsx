@@ -113,7 +113,7 @@ function CustomerRow({ customer, onNotify }: CustomerRowProps) {
 
 export default function Customers() {
     const { data, isLoading, isError } = useProfessionalCustomersQuery();
-    const customers = data?.data ?? [];
+    const customers = useMemo(() => data?.data ?? [], [data]);
 
     const [snackbar, setSnackbar] = useState<SnackbarState>({ open: false, message: '', severity: 'success' });
     const [drawerOpen, setDrawerOpen] = useState(false);

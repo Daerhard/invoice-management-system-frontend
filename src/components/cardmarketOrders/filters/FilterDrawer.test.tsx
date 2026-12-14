@@ -33,9 +33,10 @@ describe('FilterDrawer', () => {
         expect(screen.getByLabelText('Filter nach Kunde')).toBeInTheDocument();
     });
 
-    it('renders BusinessCustomerFilter inside the drawer when open', () => {
+    it('does not render BusinessCustomerFilter in the drawer', () => {
+        // Moved out of the drawer in e727bc8 ("New schema"): the toggle now sits on the Einnahmen page.
         renderWithProvider(<FilterDrawer open={true} onClose={jest.fn()} />);
-        expect(screen.getByText('nur gewerbliche Händler')).toBeInTheDocument();
+        expect(screen.queryByText('nur gewerbliche Händler')).not.toBeInTheDocument();
     });
 
     it('renders CreateInvoicesPDFByDateRange inside the drawer when open', () => {
